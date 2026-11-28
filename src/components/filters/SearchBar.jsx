@@ -1,6 +1,11 @@
 import { FaSearch, FaTimes } from "react-icons/fa";
 
-export default function SearchBar({ searchQuery, onSearchChange, onSearchSubmit, onClearSearch }) {
+export default function SearchBar({
+  searchQuery,
+  onSearchChange,
+  onSearchSubmit,
+  onClearSearch,
+}) {
   const handleSubmit = (e) => {
     e.preventDefault();
     onSearchSubmit();
@@ -22,7 +27,7 @@ export default function SearchBar({ searchQuery, onSearchChange, onSearchSubmit,
             type="button"
             onClick={onClearSearch}
             aria-label="Clear search"
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
           >
             <FaTimes />
           </button>
