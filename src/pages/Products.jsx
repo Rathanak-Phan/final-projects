@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import { FaExclamationCircle, FaRedo, FaSearchMinus } from "react-icons/fa";
 import {
   getProducts,
-  searchProducts,
+  searchProductsByCategories,
   getCategories,
   getProductsByCategory,
 } from "../services/productService";
@@ -13,16 +13,15 @@ import CategoryFilter from "../components/filters/CategoryFilter";
 import Loading from "../components/layout/Loading";
 
 export default function Products() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+
   const [searchParams, setSearchParams] = useSearchParams();
   const initialCategory = searchParams.get("category") || "all";
-
-  const [products, setProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedQuery, setDebouncedQuery] = useState("");
-
-  const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   // Fetch available categories on mount (Module 3)
@@ -42,25 +41,26 @@ export default function Products() {
 
   // Fetch products based on search or category (Modules 1, 2, 3)
   const fetchProductList = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  setLoading(true);
+  setError(null);
 
-    try {
-      let data;
-      if (debouncedQuery) {
-        data = await searchProducts(debouncedQuery);
-      } else if (selectedCategory !== "all") {
-        data = await getProductsByCategory(selectedCategory);
-      } else {
-        data = await getProducts(30, 0);
-      }
-      setProducts(data.products || []);
-    } catch (err) {
-      setError(err.message || "Something went wrong while loading products.");
-    } finally {
-      setLoading(false);
+  try {
+    let data;
+    if (debouncedQuery) {
+      const allowedSlugs = categories.map((cat) => cat.slug);
+      data = await searchProductsByCategories(debouncedQuery, allowedSlugs);
+    } else if (selectedCategory !== "all") {
+      data = await getProductsByCategory(selectedCategory);
+    } else {
+      data = await getProducts(30, 0);
     }
-  }, [debouncedQuery, selectedCategory]);
+    setProducts(data.products || []);
+  } catch (err) {
+    setError(err.message || "Something went wrong while loading products.");
+  } finally {
+    setLoading(false);
+  }
+}, [debouncedQuery, selectedCategory, categories]);
 
   useEffect(() => {
     fetchProductList();
