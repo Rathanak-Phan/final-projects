@@ -23,6 +23,7 @@ export default function ProductDetail() {
             });
     }, [id]);
 
+
     function addToCart() {
         const cart = JSON.parse(localStorage.getItem("cart") || "[]");
 
@@ -43,6 +44,8 @@ export default function ProductDetail() {
         }
 
         localStorage.setItem("cart", JSON.stringify(cart));
+
+        window.dispatchEvent(new Event("cartUpdated"));
 
         alert("Product added to cart!");
     }

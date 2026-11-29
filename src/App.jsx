@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Products from "./pages/Products";
 import AdminProducts from "./pages/AdminProducts";
 import ProductDetail from "./pages/ProductDetail";
+import Cart from "./pages/Cart";
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
           <Route element={<Navbar />}>
             <Route path="/" element={<Home />} />
             <Route path="/products" element={<Products />} />
+            <Route path="/cart" element={<Cart />} />
             <Route path="/admin/products" element={<AdminProducts />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
